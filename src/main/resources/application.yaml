@@ -1,0 +1,39 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: authentication-authorization
+  datasource:
+    url: jdbc:postgresql://localhost:5432/test_db
+    driver-class-name: org.postgresql.Driver
+    username: postgres
+    password: admin
+  jpa:
+    hibernate:
+      ddl-auto: update   # create, create-drop, update, validate, none
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  security:
+    oauth2:
+      client:
+        registration:
+          keycloak:
+            client-id: spring-client
+            client-secret: G2PPvQPjr3CH3YvPgAzAlnq7XpP6AYkr
+            scope: openid, profile, email
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+        provider:
+          keycloak:
+            issuer-uri: http://localhost:8080/realms/master
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8080/realms/master
+
+keycloak:
+  server-url: http://localhost:8080
+  realm: master
+  admin-realm: master
+  client-id: admin-cli
+  client-secret: "qnzP2Znr7ECvOvQTbCFqRvY9lYD6a8pM"
